@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js + TypeScript + Tailwind + Styled Components - 21 Days</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #61dafb 0%, #0088cc 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #61dafb 0%, #0088cc 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4CAF50;
+            height: 100%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .day-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #61dafb;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .day-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .day-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .day-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .day-content.active {
+            display: block;
+        }
+
+        .topic {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #61dafb;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.checked {
+            background: #61dafb;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .topic-title {
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .topic-duration {
+            color: #0088cc;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .topic-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-left: 34px;
+        }
+
+        .toggle-btn {
+            background: #61dafb;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .toggle-btn:hover {
+            background: #0088cc;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            font-size: 1em;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .badge-ts {
+            background: #3178c6;
+            color: white;
+        }
+
+        .badge-tailwind {
+            background: #06b6d4;
+            color: white;
+        }
+
+        .badge-tools {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .badge-styled {
+            background: #db7093;
+            color: white;
+        }
+
+        .badge-forms {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-new {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .badge-advanced {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .prerequisite {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚛️ React.js + TypeScript + Tailwind + Tools</h1>
+            <p>21 Days Intensive Journey - From Basics to Advanced (React 19)</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedTopics">0</div>
+                        <div>Topics Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalHours">0</div>
+                        <div>Hours Logged</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedDays">0</div>
+                        <div>Days Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="prerequisite">
+                <strong>📋 Prerequisites:</strong> Good understanding of JavaScript (ES6+), HTML, CSS. 
+                Complete the JavaScript roadmap first if you're a beginner!
+            </div>
+            
+            <div class="prerequisite" style="background: #e7f3ff; border-left: 3px solid #2196F3;">
+                <strong>🎨 Styling Approach:</strong> From Day 4 onwards, you'll learn both 
+                <strong>Tailwind CSS</strong> (utility-first) and <strong>Styled Components</strong> (CSS-in-JS). 
+                You'll understand when to use each approach and build modern, maintainable UIs!
+            </div>
+            
+            <div class="prerequisite" style="background: #d1fae5; border-left: 3px solid #10b981;">
+                <strong>📝 Forms Mastery:</strong> Day 8 covers advanced forms with <strong>React Hook Form</strong>, 
+                <strong>Zod/Yup validation</strong>, multi-step forms, dynamic fields, and real-world form patterns. 
+                Essential for every production app!
+            </div>
+            
+            <div id="roadmapContent"></div>
+        </div>
+        
+        <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+    </div>
+
+    <script>
+        const roadmapData = [
+            {
+                day: 1,
+                title: "React Fundamentals & Modern Build Tools",
+                totalHours: 5,
+                topics: [
+                    { name: "Introduction to React", duration: "45 min", description: "What is React, Virtual DOM, Component-based architecture, React vs other frameworks" },
+                    { name: "Environment Setup", duration: "45 min", description: "Node.js, npm/yarn, Create React App, Vite setup, folder structure" },
+                    { name: "Modern Build Tools", duration: "1.5 hours", description: "How Vite/CRA works, Babel transpilation, module bundlers (Webpack basics), HMR, npm scripts, production builds" },
+                    { name: "JSX Basics", duration: "1 hour", description: "JSX syntax, expressions in JSX, attributes, children, fragments" },
+                    { name: "First Components", duration: "1 hour", description: "Creating functional components, importing/exporting, component composition" }
+                ]
+            },
+            {
+                day: 2,
+                title: "TypeScript Fundamentals",
+                totalHours: 4,
+                topics: [
+                    { name: "TypeScript Basics", duration: "1.5 hours", description: "Types (string, number, boolean, any, unknown), type annotations, type inference, union types" },
+                    { name: "Interfaces & Type Aliases", duration: "1 hour", description: "Interface syntax, type aliases, differences, extending interfaces, intersection types" },
+                    { name: "Functions & Generics", duration: "1 hour", description: "Function types, optional/default parameters, generics basics, generic constraints" },
+                    { name: "TypeScript Setup in React", duration: "30 min", description: "tsconfig.json, installing types, converting JS to TS, type declarations" }
+                ]
+            },
+            {
+                day: 3,
+                title: "TypeScript with React",
+                totalHours: 4,
+                topics: [
+                    { name: "Typing Components", duration: "1.5 hours", description: "FC type, component props interface, children typing, default props with TS" },
+                    { name: "Typing Hooks", duration: "1.5 hours", description: "useState with types, useEffect, useRef typing, custom hook types" },
+                    { name: "Events & Forms", duration: "1 hour", description: "Event types (MouseEvent, ChangeEvent), form handling, synthetic events typing" }
+                ]
+            },
+            {
+                day: 4,
+                title: "Props, Conditional Rendering, Tailwind & Styled Components",
+                totalHours: 6.5,
+                topics: [
+                    { name: "Props Deep Dive", duration: "1 hour", description: "Passing typed props, props.children, destructuring, prop validation with TS" },
+                    { name: "Conditional Rendering & Lists", duration: "1.5 hours", description: "If/else in JSX, ternary operators, rendering typed arrays with map, key prop" },
+                    { name: "Tailwind CSS Setup", duration: "1.5 hours", description: "Installation, configuration, utility-first CSS, responsive design, hover/focus states, dark mode" },
+                    { name: "Tailwind with React & TypeScript", duration: "1 hour", description: "Conditional classes with clsx/cn, component styling patterns, reusable class utilities" },
+                    { name: "Styled Components (CSS-in-JS)", duration: "1.5 hours", description: "Installation, creating styled components, props-based styling, theming, global styles, vs Tailwind comparison" }
+                ]
+            },
+            {
+                day: 5,
+                title: "State Management with useState",
+                totalHours: 3.5,
+                topics: [
+                    { name: "useState with TypeScript", duration: "1.5 hours", description: "Generic useState, state type inference, complex state types, optional state" },
+                    { name: "Forms & Input Handling", duration: "1.5 hours", description: "Typed controlled components, form events, multiple inputs, form validation" },
+                    { name: "State Best Practices", duration: "30 min", description: "Immutability with TS, state updates patterns, lifting state up with types" }
+                ]
+            },
+            {
+                day: 6,
+                title: "useEffect & Side Effects",
+                totalHours: 3.5,
+                topics: [
+                    { name: "useEffect Fundamentals", duration: "1.5 hours", description: "Effect concept, dependency array, cleanup functions, effect timing" },
+                    { name: "Common useEffect Patterns", duration: "1.5 hours", description: "Data fetching, subscriptions, timers, localStorage sync, window events" },
+                    { name: "useEffect with TypeScript", duration: "30 min", description: "Typing async effects, cleanup function types, dependency array typing" }
+                ]
+            },
+            {
+                day: 7,
+                title: "API Integration & Data Fetching",
+                totalHours: 4,
+                topics: [
+                    { name: "Fetch API with TypeScript", duration: "1.5 hours", description: "Typing API responses, generic fetch functions, error types, response interfaces" },
+                    { name: "Async Operations", duration: "1 hour", description: "Async/await with types, Promise typing, AbortController, cancellation" },
+                    { name: "Loading & Error States", duration: "1.5 hours", description: "State machine pattern, type-safe loading states, error boundaries, retry logic" }
+                ]
+            },
+            {
+                day: 8,
+                title: "Advanced Forms & Validation",
+                totalHours: 4.5,
+                topics: [
+                    { name: "React Hook Form Basics", duration: "1.5 hours", description: "Why React Hook Form, installation with TS, useForm hook, register, handleSubmit, watch, setValue, getValues" },
+                    { name: "Form Validation", duration: "1.5 hours", description: "Yup schema validation, Zod (TypeScript-first), integration with React Hook Form, custom rules, error messages, real-time validation" },
+                    { name: "Advanced Form Patterns", duration: "1 hour", description: "Multi-step forms, dynamic fields (add/remove), conditional fields, field arrays, file uploads with preview, form reset" },
+                    { name: "Form UX & API Submission", duration: "30 min", description: "Loading states, success/error feedback, toast notifications, accessibility (ARIA), submitting to backend APIs" }
+                ]
+            },
+            {
+                day: 9,
+                title: "React Router & Navigation",
+                totalHours: 4,
+                topics: [
+                    { name: "React Router Setup", duration: "1 hour", description: "Installing types, BrowserRouter, Route, Routes with TS" },
+                    { name: "Navigation & Links", duration: "1.5 hours", description: "Typed Link, NavLink, useNavigate with types, nested routes" },
+                    { name: "Route Parameters", duration: "1.5 hours", description: "useParams typing, useSearchParams, dynamic routes, protected routes with TS" }
+                ]
+            },
+            {
+                day: 10,
+                title: "Advanced Hooks - useRef, useMemo, useCallback",
+                totalHours: 4,
+                topics: [
+                    { name: "useRef with TypeScript", duration: "1.5 hours", description: "Ref typing, null refs, DOM element refs, mutable ref objects, HTMLElement types" },
+                    { name: "useMemo Hook", duration: "1 hour", description: "Memoization with types, expensive calculations, typed dependencies" },
+                    { name: "useCallback Hook", duration: "1.5 hours", description: "Typing callbacks, function memoization, preventing re-renders with types" }
+                ]
+            },
+            {
+                day: 11,
+                title: "Context API & Global State",
+                totalHours: 4,
+                topics: [
+                    { name: "Context API with TypeScript", duration: "2 hours", description: "Creating typed context, Provider patterns, useContext with types, default values" },
+                    { name: "useReducer with TypeScript", duration: "2 hours", description: "Reducer typing, action types, discriminated unions, dispatch typing, complex state logic" }
+                ]
+            },
+            {
+                day: 12,
+                title: "Redux & Redux Toolkit with TypeScript",
+                totalHours: 4.5,
+                topics: [
+                    { name: "Redux with TypeScript", duration: "1.5 hours", description: "Typing store, actions, reducers, RootState type, dispatch types" },
+                    { name: "Redux Toolkit (RTK)", duration: "2 hours", description: "configureStore, createSlice with TS, createAsyncThunk typing, PayloadAction" },
+                    { name: "React-Redux Hooks", duration: "1 hour", description: "Typed useSelector, useDispatch, TypedUseSelectorHook, RTK Query with TS" }
+                ]
+            },
+            {
+                day: 13,
+                title: "Custom Hooks & Advanced Patterns",
+                totalHours: 4,
+                topics: [
+                    { name: "Creating Typed Custom Hooks", duration: "2 hours", description: "Generic custom hooks, return type tuples, hook constraints with TS" },
+                    { name: "Common Custom Hooks", duration: "1 hour", description: "useLocalStorage, useDebounce, useToggle, useFetch - all with TypeScript" },
+                    { name: "Advanced Patterns", duration: "1 hour", description: "Typed compound components, render props with TS, HOC typing, polymorphic components" }
+                ]
+            },
+            {
+                day: 14,
+                title: "Performance Optimization",
+                totalHours: 3.5,
+                topics: [
+                    { name: "React.memo with TypeScript", duration: "1 hour", description: "Typed memo, custom comparison functions, generic memo components" },
+                    { name: "Code Splitting & Lazy Loading", duration: "1.5 hours", description: "React.lazy with TS, Suspense, dynamic imports, route-based splitting" },
+                    { name: "Performance Best Practices", duration: "1 hour", description: "Profiler, dev tools, virtualization, bundle analysis, optimization strategies" }
+                ]
+            },
+            {
+                day: 15,
+                title: "Testing React with TypeScript",
+                totalHours: 4,
+                topics: [
+                    { name: "React Testing Library Setup", duration: "1 hour", description: "Installing types, test setup, configuring Jest with TS, test utilities" },
+                    { name: "Component Testing", duration: "2 hours", description: "Testing components, queries, user events, async testing, mocking with TS" },
+                    { name: "Testing Best Practices", duration: "1 hour", description: "Test organization, coverage, integration tests, accessibility testing" }
+                ]
+            },
+            {
+                day: 16,
+                title: "React 19 New Features",
+                totalHours: 4,
+                topics: [
+                    { name: "Actions & useTransition", duration: "1.5 hours", description: "Server Actions, useTransition with TS, isPending state, form actions, useActionState typing" },
+                    { name: "use Hook & New APIs", duration: "1 hour", description: "use hook typing, promise handling, context reading, useOptimistic with TS" },
+                    { name: "React 19 Improvements", duration: "1.5 hours", description: "useFormStatus typing, ref as prop, improved Suspense, automatic batching enhancements" }
+                ]
+            },
+            {
+                day: 17,
+                title: "Server Components & Next.js Basics",
+                totalHours: 4.5,
+                topics: [
+                    { name: "Server Components (RSC)", duration: "1.5 hours", description: "Server vs Client components with TS, 'use client' directive, async server components" },
+                    { name: "Next.js with TypeScript", duration: "1.5 hours", description: "Next.js setup with TS, App Router, file-based routing, typed layouts and pages" },
+                    { name: "Server Actions with TypeScript", duration: "1.5 hours", description: "Typing server actions, 'use server', form actions, revalidation, mutations" }
+                ]
+            },
+            {
+                day: 18,
+                title: "Advanced Next.js with TypeScript",
+                totalHours: 4,
+                topics: [
+                    { name: "Data Fetching Patterns", duration: "1.5 hours", description: "Typed fetch in server components, caching, revalidation, loading/error states with TS" },
+                    { name: "API Routes & Middleware", duration: "1.5 hours", description: "Typed route handlers, NextRequest/NextResponse, middleware, authentication patterns" },
+                    { name: "Rendering Strategies", duration: "1 hour", description: "SSG, SSR, ISR with TS, generateStaticParams, dynamic routes, typed params" }
+                ]
+            },
+            {
+                day: 19,
+                title: "Next.js Optimization & Production",
+                totalHours: 4,
+                topics: [
+                    { name: "Image & Font Optimization", duration: "1.5 hours", description: "next/image with TS, next/font typing, optimization techniques, responsive images" },
+                    { name: "Metadata & SEO", duration: "1 hour", description: "Typed metadata, generateMetadata, OpenGraph, dynamic metadata, sitemap" },
+                    { name: "Deployment & Monitoring", duration: "1.5 hours", description: "Vercel deployment, environment variables typing, build optimization, analytics integration" }
+                ]
+            },
+            {
+                day: 20,
+                title: "Best Practices & Advanced TypeScript",
+                totalHours: 4,
+                topics: [
+                    { name: "Advanced TypeScript Patterns", duration: "2 hours", description: "Utility types, mapped types, conditional types, template literal types in React" },
+                    { name: "Type Safety Best Practices", duration: "1 hour", description: "Avoiding 'any', strict mode, type guards, assertion functions, branded types" },
+                    { name: "Project Architecture", duration: "1 hour", description: "Folder structure, module organization, barrel exports, path aliases, monorepo basics" }
+                ]
+            },
+            {
+                day: 21,
+                title: "Final Project & Portfolio",
+                totalHours: 6,
+                topics: [
+                    { name: "Project Planning", duration: "1 hour", description: "Choose full-stack project, architecture design, type definitions, API contracts" },
+                    { name: "Project Development", duration: "4 hours", description: "Build production-ready app with React, TypeScript, Tailwind/Styled Components, Next.js, Redux/Context, full type safety" },
+                    { name: "Testing, Documentation & Deployment", duration: "1 hour", description: "Write tests, comprehensive README, type documentation, deploy to production" }
+                ]
+            }
+        ];
+
+        function initializeRoadmap() {
+            const content = document.getElementById('roadmapContent');
+            const savedProgress = JSON.parse(localStorage.getItem('reactTsRoadmapProgress') || '{}');
+
+            roadmapData.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card';
+                
+                let badgeHTML = '';
+                if (day.day === 1) {
+                    badgeHTML = '<span class="badge badge-tools">Build Tools</span>';
+                }
+                if (day.day >= 2 && day.day <= 3) {
+                    badgeHTML = '<span class="badge badge-ts">TypeScript</span>';
+                }
+                if (day.day === 4) {
+                    badgeHTML = '<span class="badge badge-tailwind">Tailwind CSS</span><span class="badge badge-styled">Styled Components</span>';
+                }
+                if (day.day === 8) {
+                    badgeHTML = '<span class="badge badge-forms">Forms</span>';
+                }
+                if (day.day >= 16) {
+                    badgeHTML += '<span class="badge badge-new">React 19</span>';
+                }
+                if (day.day >= 14) {
+                    badgeHTML += '<span class="badge badge-advanced">Advanced</span>';
+                }
+                
+                dayCard.innerHTML = `
+                    <div class="day-header" onclick="toggleDay(${day.day})">
+                        <div>
+                            <div class="day-title">Day ${day.day}: ${day.title}${badgeHTML}</div>
+                            <div class="day-time">Total: ${day.totalHours} hours</div>
+                        </div>
+                        <button class="toggle-btn" id="toggle-${day.day}">Expand</button>
+                    </div>
+                    <div class="day-content" id="content-${day.day}">
+                        ${day.topics.map((topic, index) => `
+                            <div class="topic">
+                                <div class="topic-header">
+                                    <div class="checkbox-container" onclick="toggleTopic(${day.day}, ${index})">
+                                        <div class="checkbox ${savedProgress[`${day.day}-${index}`] ? 'checked' : ''}" 
+                                             id="checkbox-${day.day}-${index}"></div>
+                                    </div>
+                                    <div class="topic-title">${topic.name}</div>
+                                    <div class="topic-duration">${topic.duration}</div>
+                                </div>
+                                <div class="topic-description">${topic.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                content.appendChild(dayCard);
+            });
+
+            updateStats();
+        }
+
+        function toggleDay(dayNum) {
+            const content = document.getElementById(`content-${dayNum}`);
+            const toggle = document.getElementById(`toggle-${dayNum}`);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                toggle.textContent = 'Expand';
+            } else {
+                content.classList.add('active');
+                toggle.textContent = 'Collapse';
+            }
+        }
+
+        function toggleTopic(day, topicIndex) {
+            const checkbox = document.getElementById(`checkbox-${day}-${topicIndex}`);
+            const key = `${day}-${topicIndex}`;
+            const savedProgress = JSON.parse(localStorage.getItem('reactTsRoadmapProgress') || '{}');
+            
+            if (checkbox.classList.contains('checked')) {
+                checkbox.classList.remove('checked');
+                delete savedProgress[key];
+            } else {
+                checkbox.classList.add('checked');
+                savedProgress[key] = true;
+            }
+            
+            localStorage.setItem('reactTsRoadmapProgress', JSON.stringify(savedProgress));
+            updateStats();
+        }
+
+        function updateStats() {
+            const savedProgress = JSON.parse(localStorage.getItem('reactTsRoadmapProgress') || '{}');
+            const completedCount = Object.keys(savedProgress).length;
+            const totalTopics = roadmapData.reduce((sum, day) => sum + day.topics.length, 0);
+            
+            let completedHours = 0;
+            Object.keys(savedProgress).forEach(key => {
+                const [day, topicIndex] = key.split('-').map(Number);
+                const dayData = roadmapData.find(d => d.day === day);
+                if (dayData && dayData.topics[topicIndex]) {
+                    const duration = dayData.topics[topicIndex].duration;
+                    const hours = parseDuration(duration);
+                    completedHours += hours;
+                }
+            });
+
+            let completedDays = 0;
+            roadmapData.forEach(day => {
+                const allTopicsCompleted = day.topics.every((_, index) => 
+                    savedProgress[`${day.day}-${index}`]
+                );
+                if (allTopicsCompleted) completedDays++;
+            });
+
+            const percentage = Math.round((completedCount / totalTopics) * 100);
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+            document.getElementById('completedTopics').textContent = `${completedCount}/${totalTopics}`;
+            document.getElementById('totalHours').textContent = completedHours.toFixed(1);
+            document.getElementById('completedDays').textContent = `${completedDays}/21`;
+        }
+
+        function parseDuration(duration) {
+            const hourMatch = duration.match(/(\d+\.?\d*)\s*hour/);
+            const minMatch = duration.match(/(\d+)\s*min/);
+            
+            let hours = hourMatch ? parseFloat(hourMatch[1]) : 0;
+            let minutes = minMatch ? parseInt(minMatch[1]) : 0;
+            
+            return hours + (minutes / 60);
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.removeItem('reactTsRoadmapProgress');
+                location.reload();
+            }
+        }
+
+        initializeRoadmap();
+    </script>
+</body>
+</html>

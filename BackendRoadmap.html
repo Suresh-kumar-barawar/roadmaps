@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Development Roadmap - 35 Days (Node.js + Databases)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #3498db;
+            height: 100%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .day-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .day-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .day-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .day-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .day-content.active {
+            display: block;
+        }
+
+        .topic {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #2ecc71;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.checked {
+            background: #2ecc71;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .topic-title {
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .topic-duration {
+            color: #27ae60;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .topic-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-left: 34px;
+        }
+
+        .toggle-btn {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .toggle-btn:hover {
+            background: #27ae60;
+        }
+
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            font-size: 1em;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .badge-nodejs {
+            background: #68a063;
+            color: white;
+        }
+
+        .badge-database {
+            background: #00758f;
+            color: white;
+        }
+
+        .badge-security {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .badge-fullstack {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .badge-advanced {
+            background: #e67e22;
+            color: white;
+        }
+
+        .prerequisite {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Backend Development Roadmap</h1>
+            <p>35 Days - Node.js + Express + MongoDB + PostgreSQL + Full-Stack</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedTopics">0</div>
+                        <div>Topics Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalHours">0</div>
+                        <div>Hours Logged</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedDays">0</div>
+                        <div>Days Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="prerequisite">
+                <strong>📋 Prerequisites:</strong> Complete JavaScript and React roadmaps first! 
+                You need strong JavaScript fundamentals, async/await, promises, and basic HTTP knowledge.
+            </div>
+            
+            <div class="prerequisite" style="background: #e7f5ff; border-left: 3px solid #2196F3;">
+                <strong>💻 What You'll Build:</strong> REST APIs, Authentication systems, Database-driven applications, 
+                Real-time features, and Full-Stack projects connecting React to Backend!
+            </div>
+            
+            <div id="roadmapContent"></div>
+        </div>
+        
+        <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+    </div>
+
+    <script>
+        const roadmapData = [
+            {
+                day: 1,
+                title: "Node.js Fundamentals",
+                totalHours: 4,
+                topics: [
+                    { name: "Introduction to Node.js", duration: "1 hour", description: "What is Node.js, V8 engine, event-driven architecture, use cases, Node vs Browser JS" },
+                    { name: "Node.js Setup & Basics", duration: "1.5 hours", description: "Installation, npm/yarn, package.json, running scripts, REPL, first Node program" },
+                    { name: "Modules & Require", duration: "1.5 hours", description: "CommonJS modules, require/exports, ES modules, built-in modules (fs, path, os, http)" }
+                ]
+            },
+            {
+                day: 2,
+                title: "Core Node.js Modules",
+                totalHours: 4,
+                topics: [
+                    { name: "File System (fs)", duration: "1.5 hours", description: "Reading/writing files, async vs sync, promises, streams, file operations" },
+                    { name: "Path & OS Modules", duration: "1 hour", description: "Path manipulation, joining paths, dirname, OS info, system details" },
+                    { name: "Events & Event Emitter", duration: "1.5 hours", description: "Event-driven programming, EventEmitter class, custom events, listeners" }
+                ]
+            },
+            {
+                day: 3,
+                title: "HTTP Server & Express Setup",
+                totalHours: 4,
+                topics: [
+                    { name: "HTTP Module", duration: "1 hour", description: "Creating basic HTTP server, request/response objects, routing manually" },
+                    { name: "Express.js Introduction", duration: "1.5 hours", description: "Why Express, installation, first Express app, app.listen, basic routes" },
+                    { name: "Express Routing", duration: "1.5 hours", description: "Route parameters, query strings, route methods (GET, POST, PUT, DELETE)" }
+                ]
+            },
+            {
+                day: 4,
+                title: "Express Middleware & Request Handling",
+                totalHours: 4,
+                topics: [
+                    { name: "Middleware Fundamentals", duration: "2 hours", description: "What is middleware, app.use(), next(), middleware order, built-in middleware" },
+                    { name: "Request & Response", duration: "1 hour", description: "req.body, req.params, req.query, res.json(), res.send(), res.status()" },
+                    { name: "Custom Middleware", duration: "1 hour", description: "Creating custom middleware, logging, authentication checks, error handling middleware" }
+                ]
+            },
+            {
+                day: 5,
+                title: "RESTful API Design",
+                totalHours: 4,
+                topics: [
+                    { name: "REST Principles", duration: "1.5 hours", description: "REST architecture, HTTP methods, status codes, resource naming, API best practices" },
+                    { name: "CRUD Operations", duration: "1.5 hours", description: "Create, Read, Update, Delete operations, designing endpoints, data modeling" },
+                    { name: "API Structure", duration: "1 hour", description: "Folder structure, separating routes/controllers/models, MVC pattern basics" }
+                ]
+            },
+            {
+                day: 6,
+                title: "Error Handling & Validation",
+                totalHours: 4,
+                topics: [
+                    { name: "Error Handling Patterns", duration: "1.5 hours", description: "Try/catch with async, error middleware, centralized error handling, custom errors" },
+                    { name: "Input Validation", duration: "1.5 hours", description: "Validation libraries (Joi, express-validator), sanitization, validation middleware" },
+                    { name: "Status Codes & Responses", duration: "1 hour", description: "Proper HTTP status codes, error response format, success responses" }
+                ]
+            },
+            {
+                day: 7,
+                title: "Async Patterns & Promises",
+                totalHours: 4,
+                topics: [
+                    { name: "Async/Await in Node", duration: "1.5 hours", description: "Async functions, await, error handling with try/catch, Promise.all" },
+                    { name: "Async Middleware", duration: "1.5 hours", description: "Handling async operations, async wrapper functions, avoiding callback hell" },
+                    { name: "Error Handling Best Practices", duration: "1 hour", description: "Async error patterns, uncaught exceptions, unhandled rejections" }
+                ]
+            },
+            {
+                day: 8,
+                title: "Environment Variables & Configuration",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Environment Variables", duration: "1.5 hours", description: "dotenv package, .env files, process.env, config management, security" },
+                    { name: "Configuration Management", duration: "1 hour", description: "Config files, different environments (dev, prod), environment-specific settings" },
+                    { name: "Security Best Practices", duration: "1 hour", description: "Hiding secrets, .gitignore, API keys, sensitive data handling" }
+                ]
+            },
+            {
+                day: 9,
+                title: "File Upload & Static Files",
+                totalHours: 4,
+                topics: [
+                    { name: "Serving Static Files", duration: "1 hour", description: "express.static(), public folder, serving images/CSS/JS files" },
+                    { name: "File Uploads", duration: "2 hours", description: "Multer middleware, single/multiple uploads, file validation, storage options" },
+                    { name: "File Management", duration: "1 hour", description: "File size limits, allowed types, storage paths, cloud storage basics" }
+                ]
+            },
+            {
+                day: 10,
+                title: "Express with TypeScript",
+                totalHours: 4,
+                topics: [
+                    { name: "TypeScript Setup for Node", duration: "1.5 hours", description: "Installing types, tsconfig for Node, ts-node, nodemon with TS" },
+                    { name: "Typing Express", duration: "1.5 hours", description: "Request/Response types, custom types, middleware typing, route typing" },
+                    { name: "TypeScript Best Practices", duration: "1 hour", description: "Type safety in APIs, interface definitions, generic types for handlers" }
+                ]
+            },
+            {
+                day: 11,
+                title: "API Testing & Debugging",
+                totalHours: 4,
+                topics: [
+                    { name: "Testing with Postman", duration: "1.5 hours", description: "Postman basics, collections, environment variables, testing endpoints" },
+                    { name: "API Documentation", duration: "1 hour", description: "Swagger/OpenAPI basics, documenting endpoints, API documentation best practices" },
+                    { name: "Debugging Node Apps", duration: "1.5 hours", description: "Debugging in VS Code, breakpoints, console debugging, logging strategies" }
+                ]
+            },
+            {
+                day: 12,
+                title: "Express Advanced Topics",
+                totalHours: 4,
+                topics: [
+                    { name: "CORS & Security Headers", duration: "1.5 hours", description: "CORS middleware, security headers, helmet.js, rate limiting" },
+                    { name: "Compression & Performance", duration: "1 hour", description: "Response compression, caching strategies, performance optimization" },
+                    { name: "Advanced Routing", duration: "1.5 hours", description: "Router-level middleware, route organization, nested routes, route prefixes" }
+                ]
+            },
+            {
+                day: 13,
+                title: "MongoDB Fundamentals",
+                totalHours: 4,
+                topics: [
+                    { name: "Introduction to MongoDB", duration: "1 hour", description: "NoSQL vs SQL, MongoDB concepts, documents, collections, JSON/BSON" },
+                    { name: "MongoDB Setup", duration: "1.5 hours", description: "Installation, MongoDB Atlas, Compass, basic commands, databases" },
+                    { name: "CRUD Operations", duration: "1.5 hours", description: "insertOne/Many, find, updateOne/Many, deleteOne/Many, query operators" }
+                ]
+            },
+            {
+                day: 14,
+                title: "Mongoose ODM",
+                totalHours: 4.5,
+                topics: [
+                    { name: "Mongoose Basics", duration: "1.5 hours", description: "Installation, connection, schemas, models, data types, validation" },
+                    { name: "Mongoose CRUD", duration: "2 hours", description: "Create, find, findById, update, delete, query methods, promise-based operations" },
+                    { name: "Schema Design", duration: "1 hour", description: "Schema types, default values, required fields, custom validators" }
+                ]
+            },
+            {
+                day: 15,
+                title: "Advanced Mongoose",
+                totalHours: 4,
+                topics: [
+                    { name: "Relationships & References", duration: "2 hours", description: "References vs embedded documents, populate(), one-to-many, many-to-many" },
+                    { name: "Mongoose Middleware", duration: "1 hour", description: "Pre/post hooks, document middleware, query middleware, validation middleware" },
+                    { name: "Virtual Properties & Methods", duration: "1 hour", description: "Virtual fields, instance methods, static methods, query helpers" }
+                ]
+            },
+            {
+                day: 16,
+                title: "MongoDB Advanced Queries",
+                totalHours: 4,
+                topics: [
+                    { name: "Query Operators", duration: "1.5 hours", description: "Comparison operators, logical operators, element operators, array operators" },
+                    { name: "Aggregation Pipeline", duration: "1.5 hours", description: "Aggregate framework, $match, $group, $project, $sort, $limit" },
+                    { name: "Indexing & Performance", duration: "1 hour", description: "Creating indexes, compound indexes, query optimization, explain()" }
+                ]
+            },
+            {
+                day: 17,
+                title: "MongoDB with TypeScript",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Typing Mongoose Models", duration: "1.5 hours", description: "Interface for documents, typed models, schema with TypeScript" },
+                    { name: "Type-Safe Queries", duration: "1 hour", description: "Generic types for queries, type inference, typed populate" },
+                    { name: "Best Practices", duration: "1 hour", description: "Type safety patterns, avoiding 'any', interface organization" }
+                ]
+            },
+            {
+                day: 18,
+                title: "PostgreSQL Fundamentals",
+                totalHours: 4,
+                topics: [
+                    { name: "Introduction to PostgreSQL", duration: "1 hour", description: "Relational databases, SQL basics, PostgreSQL features, installation" },
+                    { name: "SQL Basics", duration: "2 hours", description: "SELECT, INSERT, UPDATE, DELETE, WHERE, ORDER BY, LIMIT, data types" },
+                    { name: "Tables & Constraints", duration: "1 hour", description: "CREATE TABLE, PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, DEFAULT" }
+                ]
+            },
+            {
+                day: 19,
+                title: "Advanced SQL",
+                totalHours: 4,
+                topics: [
+                    { name: "Joins & Relations", duration: "2 hours", description: "INNER JOIN, LEFT JOIN, RIGHT JOIN, many-to-many relations, junction tables" },
+                    { name: "Aggregation & Grouping", duration: "1 hour", description: "COUNT, SUM, AVG, MAX, MIN, GROUP BY, HAVING" },
+                    { name: "Subqueries & Views", duration: "1 hour", description: "Subqueries, nested queries, CREATE VIEW, materialized views" }
+                ]
+            },
+            {
+                day: 20,
+                title: "Node.js with PostgreSQL",
+                totalHours: 4,
+                topics: [
+                    { name: "pg Library", duration: "1.5 hours", description: "Installation, connecting to PostgreSQL, client vs pool, queries" },
+                    { name: "Query Execution", duration: "1.5 hours", description: "Parameterized queries, SQL injection prevention, async queries, transactions" },
+                    { name: "Error Handling", duration: "1 hour", description: "Database errors, connection errors, query errors, error middleware" }
+                ]
+            },
+            {
+                day: 21,
+                title: "Prisma ORM Basics",
+                totalHours: 4,
+                topics: [
+                    { name: "Introduction to Prisma", duration: "1 hour", description: "What is Prisma, advantages, installation, setup with PostgreSQL" },
+                    { name: "Prisma Schema", duration: "1.5 hours", description: "Schema syntax, models, fields, relations, data types, migrations" },
+                    { name: "Prisma Client", duration: "1.5 hours", description: "Generating client, CRUD operations, type safety, auto-completion" }
+                ]
+            },
+            {
+                day: 22,
+                title: "Advanced Prisma",
+                totalHours: 4,
+                topics: [
+                    { name: "Relations & Queries", duration: "2 hours", description: "One-to-one, one-to-many, many-to-many, include, select, nested queries" },
+                    { name: "Filtering & Sorting", duration: "1 hour", description: "Where conditions, orderBy, take, skip, pagination" },
+                    { name: "Aggregations & Transactions", duration: "1 hour", description: "Count, aggregate operations, transactions, batch operations" }
+                ]
+            },
+            {
+                day: 23,
+                title: "Authentication Fundamentals",
+                totalHours: 4.5,
+                topics: [
+                    { name: "Password Security", duration: "1.5 hours", description: "Hashing with bcrypt, salt, comparing passwords, password strength" },
+                    { name: "User Registration & Login", duration: "2 hours", description: "Registration endpoint, login endpoint, user model, validation" },
+                    { name: "Session Basics", duration: "1 hour", description: "Sessions vs tokens, session management, express-session" }
+                ]
+            },
+            {
+                day: 24,
+                title: "JWT Authentication",
+                totalHours: 4,
+                topics: [
+                    { name: "JWT Fundamentals", duration: "1.5 hours", description: "What is JWT, structure, signing, verification, jsonwebtoken library" },
+                    { name: "Token-Based Auth", duration: "2 hours", description: "Creating tokens, refresh tokens, token expiration, storing tokens" },
+                    { name: "Auth Middleware", duration: "30 min", description: "Protecting routes, authentication middleware, extracting user from token" }
+                ]
+            },
+            {
+                day: 25,
+                title: "Authorization & Role-Based Access",
+                totalHours: 4,
+                topics: [
+                    { name: "Authorization vs Authentication", duration: "1 hour", description: "Difference, authorization patterns, role-based access control (RBAC)" },
+                    { name: "Roles & Permissions", duration: "2 hours", description: "User roles, permission checking, middleware for roles, admin routes" },
+                    { name: "Resource Ownership", duration: "1 hour", description: "Checking resource ownership, user-specific data, authorization strategies" }
+                ]
+            },
+            {
+                day: 26,
+                title: "OAuth & Social Login",
+                totalHours: 4,
+                topics: [
+                    { name: "OAuth 2.0 Basics", duration: "1.5 hours", description: "OAuth flow, providers, authorization vs authentication" },
+                    { name: "Passport.js", duration: "2 hours", description: "Passport setup, strategies, Google OAuth, GitHub OAuth, local strategy" },
+                    { name: "Social Login Integration", duration: "30 min", description: "Integrating social providers, handling tokens, user profiles" }
+                ]
+            },
+            {
+                day: 27,
+                title: "Security Best Practices",
+                totalHours: 4,
+                topics: [
+                    { name: "Common Vulnerabilities", duration: "1.5 hours", description: "SQL injection, XSS, CSRF, security headers, input sanitization" },
+                    { name: "Security Packages", duration: "1.5 hours", description: "Helmet.js, rate limiting, express-rate-limit, DDoS protection" },
+                    { name: "API Security", duration: "1 hour", description: "API keys, CORS configuration, secure cookies, HTTPS" }
+                ]
+            },
+            {
+                day: 28,
+                title: "Real-Time with WebSockets",
+                totalHours: 4,
+                topics: [
+                    { name: "WebSocket Basics", duration: "1 hour", description: "WebSocket protocol, Socket.io, real-time communication concepts" },
+                    { name: "Socket.io Implementation", duration: "2 hours", description: "Server setup, client connection, events, rooms, namespaces" },
+                    { name: "Real-Time Features", duration: "1 hour", description: "Chat application, notifications, live updates, broadcasting" }
+                ]
+            },
+            {
+                day: 29,
+                title: "Email & Notifications",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Sending Emails", duration: "1.5 hours", description: "Nodemailer, SMTP, email templates, sending verification emails" },
+                    { name: "Email Services", duration: "1 hour", description: "SendGrid, AWS SES, email best practices, deliverability" },
+                    { name: "Password Reset Flow", duration: "1 hour", description: "Reset tokens, expiration, email verification, account activation" }
+                ]
+            },
+            {
+                day: 30,
+                title: "Payment Integration",
+                totalHours: 4,
+                topics: [
+                    { name: "Stripe Basics", duration: "2 hours", description: "Stripe setup, API keys, payment intents, webhooks" },
+                    { name: "Payment Flow", duration: "1.5 hours", description: "Creating charges, handling success/failure, refunds" },
+                    { name: "Webhook Handling", duration: "30 min", description: "Stripe webhooks, event handling, order fulfillment" }
+                ]
+            },
+            {
+                day: 31,
+                title: "API Integration & Third-Party Services",
+                totalHours: 4,
+                topics: [
+                    { name: "Consuming APIs", duration: "1.5 hours", description: "Axios, fetch in Node, API integration patterns, error handling" },
+                    { name: "Cloud Storage", duration: "1.5 hours", description: "AWS S3, Cloudinary, file upload to cloud, signed URLs" },
+                    { name: "External Services", duration: "1 hour", description: "SMS (Twilio), maps (Google Maps), analytics, third-party integrations" }
+                ]
+            },
+            {
+                day: 32,
+                title: "Deployment & DevOps Basics",
+                totalHours: 4,
+                topics: [
+                    { name: "Deployment Preparation", duration: "1 hour", description: "Production build, environment setup, PM2, process management" },
+                    { name: "Platform Deployment", duration: "2 hours", description: "Heroku, Railway, Render, DigitalOcean, deployment workflows" },
+                    { name: "CI/CD Basics", duration: "1 hour", description: "GitHub Actions, automated deployment, testing in CI" }
+                ]
+            },
+            {
+                day: 33,
+                title: "Full-Stack Integration - Part 1",
+                totalHours: 5,
+                topics: [
+                    { name: "Connecting React to Backend", duration: "2 hours", description: "API calls from React, environment variables, proxy setup, CORS" },
+                    { name: "Authentication Flow", duration: "2 hours", description: "Login/register forms, storing tokens, protected routes, auth context" },
+                    { name: "State Management", duration: "1 hour", description: "Managing user state, API integration with Redux/Context" }
+                ]
+            },
+            {
+                day: 34,
+                title: "Full-Stack Integration - Part 2",
+                totalHours: 5,
+                topics: [
+                    { name: "CRUD Operations", duration: "2 hours", description: "Full CRUD with React frontend, form handling, data display" },
+                    { name: "File Upload Frontend", duration: "1.5 hours", description: "File input, FormData, progress tracking, image preview" },
+                    { name: "Error Handling", duration: "1.5 hours", description: "API error handling, loading states, user feedback, toast notifications" }
+                ]
+            },
+            {
+                day: 35,
+                title: "Final Full-Stack Project",
+                totalHours: 6,
+                topics: [
+                    { name: "Project Planning", duration: "1 hour", description: "Choose project (e-commerce, social media, blog), architecture, features" },
+                    { name: "Backend Development", duration: "2 hours", description: "Build complete backend with auth, CRUD, database, API endpoints" },
+                    { name: "Frontend Development", duration: "2 hours", description: "Build React frontend with TypeScript, Tailwind, API integration" },
+                    { name: "Deployment & Testing", duration: "1 hour", description: "Deploy backend and frontend, testing, documentation, portfolio piece" }
+                ]
+            }
+        ];
+
+        function initializeRoadmap() {
+            const content = document.getElementById('roadmapContent');
+            const savedProgress = JSON.parse(localStorage.getItem('backendRoadmapProgress') || '{}');
+
+            roadmapData.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card';
+                
+                let badgeHTML = '';
+                if (day.day >= 1 && day.day <= 12) {
+                    badgeHTML = '<span class="badge badge-nodejs">Node.js</span>';
+                }
+                if (day.day >= 13 && day.day <= 22) {
+                    badgeHTML = '<span class="badge badge-database">Database</span>';
+                }
+                if (day.day >= 23 && day.day <= 27) {
+                    badgeHTML = '<span class="badge badge-security">Security</span>';
+                }
+                if (day.day >= 28 && day.day <= 32) {
+                    badgeHTML = '<span class="badge badge-advanced">Advanced</span>';
+                }
+                if (day.day >= 33) {
+                    badgeHTML = '<span class="badge badge-fullstack">Full-Stack</span>';
+                }
+                
+                dayCard.innerHTML = `
+                    <div class="day-header" onclick="toggleDay(${day.day})">
+                        <div>
+                            <div class="day-title">Day ${day.day}: ${day.title}${badgeHTML}</div>
+                            <div class="day-time">Total: ${day.totalHours} hours</div>
+                        </div>
+                        <button class="toggle-btn" id="toggle-${day.day}">Expand</button>
+                    </div>
+                    <div class="day-content" id="content-${day.day}">
+                        ${day.topics.map((topic, index) => `
+                            <div class="topic">
+                                <div class="topic-header">
+                                    <div class="checkbox-container" onclick="toggleTopic(${day.day}, ${index})">
+                                        <div class="checkbox ${savedProgress[`${day.day}-${index}`] ? 'checked' : ''}" 
+                                             id="checkbox-${day.day}-${index}"></div>
+                                    </div>
+                                    <div class="topic-title">${topic.name}</div>
+                                    <div class="topic-duration">${topic.duration}</div>
+                                </div>
+                                <div class="topic-description">${topic.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                content.appendChild(dayCard);
+            });
+
+            updateStats();
+        }
+
+        function toggleDay(dayNum) {
+            const content = document.getElementById(`content-${dayNum}`);
+            const toggle = document.getElementById(`toggle-${dayNum}`);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                toggle.textContent = 'Expand';
+            } else {
+                content.classList.add('active');
+                toggle.textContent = 'Collapse';
+            }
+        }
+
+        function toggleTopic(day, topicIndex) {
+            const checkbox = document.getElementById(`checkbox-${day}-${topicIndex}`);
+            const key = `${day}-${topicIndex}`;
+            const savedProgress = JSON.parse(localStorage.getItem('backendRoadmapProgress') || '{}');
+            
+            if (checkbox.classList.contains('checked')) {
+                checkbox.classList.remove('checked');
+                delete savedProgress[key];
+            } else {
+                checkbox.classList.add('checked');
+                savedProgress[key] = true;
+            }
+            
+            localStorage.setItem('backendRoadmapProgress', JSON.stringify(savedProgress));
+            updateStats();
+        }
+
+        function updateStats() {
+            const savedProgress = JSON.parse(localStorage.getItem('backendRoadmapProgress') || '{}');
+            const completedCount = Object.keys(savedProgress).length;
+            const totalTopics = roadmapData.reduce((sum, day) => sum + day.topics.length, 0);
+            
+            let completedHours = 0;
+            Object.keys(savedProgress).forEach(key => {
+                const [day, topicIndex] = key.split('-').map(Number);
+                const dayData = roadmapData.find(d => d.day === day);
+                if (dayData && dayData.topics[topicIndex]) {
+                    const duration = dayData.topics[topicIndex].duration;
+                    const hours = parseDuration(duration);
+                    completedHours += hours;
+                }
+            });
+
+            let completedDays = 0;
+            roadmapData.forEach(day => {
+                const allTopicsCompleted = day.topics.every((_, index) => 
+                    savedProgress[`${day.day}-${index}`]
+                );
+                if (allTopicsCompleted) completedDays++;
+            });
+
+            const percentage = Math.round((completedCount / totalTopics) * 100);
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+            document.getElementById('completedTopics').textContent = `${completedCount}/${totalTopics}`;
+            document.getElementById('totalHours').textContent = completedHours.toFixed(1);
+            document.getElementById('completedDays').textContent = `${completedDays}/35`;
+        }
+
+        function parseDuration(duration) {
+            const hourMatch = duration.match(/(\d+\.?\d*)\s*hour/);
+            const minMatch = duration.match(/(\d+)\s*min/);
+            
+            let hours = hourMatch ? parseFloat(hourMatch[1]) : 0;
+            let minutes = minMatch ? parseInt(minMatch[1]) : 0;
+            
+            return hours + (minutes / 60);
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.removeItem('backendRoadmapProgress');
+                location.reload();
+            }
+        }
+
+        initializeRoadmap();
+    </script>
+</body>
+</html>

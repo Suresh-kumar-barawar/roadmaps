@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS Roadmap - 3 Days Intensive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e67e22 0%, #e74c3c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e67e22 0%, #e74c3c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #2ecc71;
+            height: 100%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .day-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #e67e22;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .day-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .day-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .day-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .day-content.active {
+            display: block;
+        }
+
+        .topic {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #e67e22;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.checked {
+            background: #e67e22;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .topic-title {
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .topic-duration {
+            color: #e67e22;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .topic-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-left: 34px;
+        }
+
+        .toggle-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .toggle-btn:hover {
+            background: #d35400;
+        }
+
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            font-size: 1em;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .badge-html {
+            background: #e44d26;
+            color: white;
+        }
+
+        .badge-css {
+            background: #264de4;
+            color: white;
+        }
+
+        .badge-advanced {
+            background: #9b59b6;
+            color: white;
+        }
+
+        .prerequisite {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 HTML & CSS Mastery Roadmap</h1>
+            <p>3 Days Intensive - From Basics to Advanced</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedTopics">0</div>
+                        <div>Topics Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalHours">0</div>
+                        <div>Hours Logged</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedDays">0</div>
+                        <div>Days Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="prerequisite">
+                <strong>📋 Prerequisites:</strong> None! This is perfect for absolute beginners. 
+                Just bring enthusiasm and a code editor (VS Code recommended)!
+            </div>
+            
+            <div class="prerequisite" style="background: #e7f5ff; border-left: 3px solid #2196F3;">
+                <strong>💡 Learning Approach:</strong> This is an intensive 3-day course covering fundamentals to advanced topics. 
+                Practice by building real components after each topic. Code along with every example!
+            </div>
+            
+            <div id="roadmapContent"></div>
+        </div>
+        
+        <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+    </div>
+
+    <script>
+        const roadmapData = [
+            {
+                day: 1,
+                title: "HTML Fundamentals & Semantic HTML",
+                totalHours: 6,
+                topics: [
+                    { name: "HTML Basics", duration: "1 hour", description: "What is HTML, structure, tags, elements, attributes, <!DOCTYPE>, head vs body" },
+                    { name: "Text Elements", duration: "1 hour", description: "Headings (h1-h6), paragraphs, line breaks, horizontal rules, formatting (strong, em, mark, small)" },
+                    { name: "Lists & Links", duration: "1 hour", description: "Ordered/unordered lists, nested lists, anchor tags, href, target, linking pages" },
+                    { name: "Images & Media", duration: "1 hour", description: "img tag, src, alt, width/height, figure/figcaption, audio, video, iframe" },
+                    { name: "Semantic HTML", duration: "1.5 hours", description: "header, nav, main, article, section, aside, footer, time, address, importance for SEO" },
+                    { name: "Forms - Part 1", duration: "30 min", description: "form tag, action, method, input types (text, email, password, number, tel)" }
+                ]
+            },
+            {
+                day: 2,
+                title: "Advanced HTML & CSS Fundamentals",
+                totalHours: 7,
+                topics: [
+                    { name: "Forms - Part 2", duration: "1 hour", description: "Checkbox, radio, select, textarea, button, labels, placeholder, required, validation attributes" },
+                    { name: "Tables", duration: "45 min", description: "table, thead, tbody, tfoot, tr, td, th, colspan, rowspan, table styling basics" },
+                    { name: "HTML5 Features", duration: "45 min", description: "Data attributes, contenteditable, draggable, hidden, meta tags, viewport, Open Graph" },
+                    { name: "CSS Basics", duration: "1.5 hours", description: "What is CSS, inline/internal/external, selectors (element, class, id), specificity, cascade" },
+                    { name: "Advanced Selectors", duration: "1 hour", description: "Pseudo-classes (:hover, :focus, :nth-child), pseudo-elements (::before, ::after), attribute selectors, combinators" },
+                    { name: "CSS Box Model", duration: "1 hour", description: "Content, padding, border, margin, box-sizing, width/height calculations" },
+                    { name: "Colors & Typography", duration: "1 hour", description: "Color formats (hex, rgb, rgba, hsl), font-family, font-size, font-weight, line-height, text properties, Google Fonts" }
+                ]
+            },
+            {
+                day: 3,
+                title: "Advanced CSS & Functional CSS",
+                totalHours: 8,
+                topics: [
+                    { name: "CSS Layout - Positioning", duration: "1 hour", description: "Static, relative, absolute, fixed, sticky positioning, z-index, stacking context" },
+                    { name: "Flexbox", duration: "1.5 hours", description: "display: flex, flex-direction, justify-content, align-items, flex-wrap, flex-grow/shrink/basis, gap" },
+                    { name: "CSS Grid", duration: "1.5 hours", description: "display: grid, grid-template-columns/rows, grid-gap, grid areas, fr unit, auto-fit/auto-fill, responsive grids" },
+                    { name: "Responsive Design", duration: "1 hour", description: "Media queries, breakpoints, mobile-first approach, responsive units (rem, em, vw, vh, %), clamp()" },
+                    { name: "Functional/Utility CSS", duration: "1.5 hours", description: "Utility-first approach, atomic CSS, single-purpose classes, spacing utilities, naming conventions (BEM basics)" },
+                    { name: "CSS Transforms & Transitions", duration: "45 min", description: "transform (translate, rotate, scale, skew), transition properties, timing functions, easing" },
+                    { name: "CSS Animations", duration: "45 min", description: "@keyframes, animation properties, animation-delay, animation-iteration, complex animations" },
+                    { name: "Advanced CSS Features", duration: "1 hour", description: "CSS Variables (custom properties), calc(), gradients (linear, radial), backdrop-filter, clip-path, filters, blend-modes, shadows" }
+                ]
+            }
+        ];
+
+        function initializeRoadmap() {
+            const content = document.getElementById('roadmapContent');
+            const savedProgress = JSON.parse(localStorage.getItem('htmlCssRoadmapProgress') || '{}');
+
+            roadmapData.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card';
+                
+                let badgeHTML = '';
+                if (day.day === 1) {
+                    badgeHTML = '<span class="badge badge-html">HTML</span>';
+                }
+                if (day.day === 2) {
+                    badgeHTML = '<span class="badge badge-html">HTML</span><span class="badge badge-css">CSS</span>';
+                }
+                if (day.day === 3) {
+                    badgeHTML = '<span class="badge badge-css">CSS</span><span class="badge badge-advanced">Advanced</span>';
+                }
+                
+                dayCard.innerHTML = `
+                    <div class="day-header" onclick="toggleDay(${day.day})">
+                        <div>
+                            <div class="day-title">Day ${day.day}: ${day.title}${badgeHTML}</div>
+                            <div class="day-time">Total: ${day.totalHours} hours</div>
+                        </div>
+                        <button class="toggle-btn" id="toggle-${day.day}">Expand</button>
+                    </div>
+                    <div class="day-content" id="content-${day.day}">
+                        ${day.topics.map((topic, index) => `
+                            <div class="topic">
+                                <div class="topic-header">
+                                    <div class="checkbox-container" onclick="toggleTopic(${day.day}, ${index})">
+                                        <div class="checkbox ${savedProgress[`${day.day}-${index}`] ? 'checked' : ''}" 
+                                             id="checkbox-${day.day}-${index}"></div>
+                                    </div>
+                                    <div class="topic-title">${topic.name}</div>
+                                    <div class="topic-duration">${topic.duration}</div>
+                                </div>
+                                <div class="topic-description">${topic.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                content.appendChild(dayCard);
+            });
+
+            updateStats();
+        }
+
+        function toggleDay(dayNum) {
+            const content = document.getElementById(`content-${dayNum}`);
+            const toggle = document.getElementById(`toggle-${dayNum}`);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                toggle.textContent = 'Expand';
+            } else {
+                content.classList.add('active');
+                toggle.textContent = 'Collapse';
+            }
+        }
+
+        function toggleTopic(day, topicIndex) {
+            const checkbox = document.getElementById(`checkbox-${day}-${topicIndex}`);
+            const key = `${day}-${topicIndex}`;
+            const savedProgress = JSON.parse(localStorage.getItem('htmlCssRoadmapProgress') || '{}');
+            
+            if (checkbox.classList.contains('checked')) {
+                checkbox.classList.remove('checked');
+                delete savedProgress[key];
+            } else {
+                checkbox.classList.add('checked');
+                savedProgress[key] = true;
+            }
+            
+            localStorage.setItem('htmlCssRoadmapProgress', JSON.stringify(savedProgress));
+            updateStats();
+        }
+
+        function updateStats() {
+            const savedProgress = JSON.parse(localStorage.getItem('htmlCssRoadmapProgress') || '{}');
+            const completedCount = Object.keys(savedProgress).length;
+            const totalTopics = roadmapData.reduce((sum, day) => sum + day.topics.length, 0);
+            
+            let completedHours = 0;
+            Object.keys(savedProgress).forEach(key => {
+                const [day, topicIndex] = key.split('-').map(Number);
+                const dayData = roadmapData.find(d => d.day === day);
+                if (dayData && dayData.topics[topicIndex]) {
+                    const duration = dayData.topics[topicIndex].duration;
+                    const hours = parseDuration(duration);
+                    completedHours += hours;
+                }
+            });
+
+            let completedDays = 0;
+            roadmapData.forEach(day => {
+                const allTopicsCompleted = day.topics.every((_, index) => 
+                    savedProgress[`${day.day}-${index}`]
+                );
+                if (allTopicsCompleted) completedDays++;
+            });
+
+            const percentage = Math.round((completedCount / totalTopics) * 100);
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+            document.getElementById('completedTopics').textContent = `${completedCount}/${totalTopics}`;
+            document.getElementById('totalHours').textContent = completedHours.toFixed(1);
+            document.getElementById('completedDays').textContent = `${completedDays}/3`;
+        }
+
+        function parseDuration(duration) {
+            const hourMatch = duration.match(/(\d+\.?\d*)\s*hour/);
+            const minMatch = duration.match(/(\d+)\s*min/);
+            
+            let hours = hourMatch ? parseFloat(hourMatch[1]) : 0;
+            let minutes = minMatch ? parseInt(minMatch[1]) : 0;
+            
+            return hours + (minutes / 60);
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.removeItem('htmlCssRoadmapProgress');
+                location.reload();
+            }
+        }
+
+        initializeRoadmap();
+    </script>
+</body>
+</html>

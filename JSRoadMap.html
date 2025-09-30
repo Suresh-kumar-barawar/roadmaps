@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Roadmap - 15 Days Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4CAF50;
+            height: 100%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .day-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .day-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .day-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .day-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .day-content.active {
+            display: block;
+        }
+
+        .topic {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox.checked {
+            background: #667eea;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .topic-title {
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .topic-duration {
+            color: #667eea;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .topic-description {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-left: 34px;
+        }
+
+        .toggle-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .toggle-btn:hover {
+            background: #5568d3;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            font-size: 1em;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+        }
+
+        .project-list {
+            list-style: none;
+            margin-left: 34px;
+            margin-top: 10px;
+        }
+
+        .project-list li {
+            padding: 5px 0;
+            color: #666;
+        }
+
+        .project-list li::before {
+            content: '→ ';
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 JavaScript Learning Roadmap</h1>
+            <p>15 Days Intensive Journey with Hour Breakdown</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedTopics">0</div>
+                        <div>Topics Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalHours">0</div>
+                        <div>Hours Logged</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="completedDays">0</div>
+                        <div>Days Completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="roadmapContent"></div>
+        
+        <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+    </div>
+
+    <script>
+        const roadmapData = [
+            {
+                day: 1,
+                title: "JavaScript Basics",
+                totalHours: 3,
+                topics: [
+                    { name: "Introduction to JavaScript", duration: "30 min", description: "What is JavaScript, setting up environment, first program" },
+                    { name: "Variables: var, let, const", duration: "45 min", description: "Declaration, initialization, differences, naming conventions" },
+                    { name: "Data Types", duration: "45 min", description: "String, number, boolean, null, undefined, typeof operator" },
+                    { name: "Operators & Practice", duration: "1 hour", description: "Arithmetic, assignment operators, calculator exercises" }
+                ]
+            },
+            {
+                day: 2,
+                title: "Control Flow",
+                totalHours: 3,
+                topics: [
+                    { name: "Comparison & Logical Operators", duration: "45 min", description: "==, ===, &&, ||, !, truthy/falsy values" },
+                    { name: "If/Else Statements", duration: "1 hour", description: "If, else if, else, nested conditionals, ternary operator" },
+                    { name: "Switch Statements", duration: "45 min", description: "Switch syntax, break, default, use cases" },
+                    { name: "Practice Projects", duration: "30 min", description: "Grade calculator, voting checker, traffic light" }
+                ]
+            },
+            {
+                day: 3,
+                title: "Loops",
+                totalHours: 3,
+                topics: [
+                    { name: "For Loop", duration: "1 hour", description: "Basic syntax, counter, conditions, practical examples" },
+                    { name: "While & Do-While", duration: "45 min", description: "While loop, do-while, differences and use cases" },
+                    { name: "Loop Control & Nested Loops", duration: "1 hour 15 min", description: "Break, continue, nested loops, pattern printing" }
+                ]
+            },
+            {
+                day: 4,
+                title: "Functions",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Function Basics", duration: "1 hour", description: "Declarations, parameters, arguments, return statement" },
+                    { name: "Function Types", duration: "1 hour", description: "Expressions, arrow functions, anonymous functions" },
+                    { name: "Advanced Concepts", duration: "1 hour", description: "Default parameters, rest parameters, scope" },
+                    { name: "Practice", duration: "30 min", description: "Calculator, palindrome checker, prime finder" }
+                ]
+            },
+            {
+                day: 5,
+                title: "Arrays - Basics",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Array Fundamentals", duration: "1 hour", description: "Creating, accessing, length, modifying elements" },
+                    { name: "Basic Array Methods", duration: "1.5 hours", description: "push, pop, shift, unshift, splice, slice, indexOf, concat" },
+                    { name: "Array Manipulation", duration: "1 hour", description: "Looping, multi-dimensional arrays, cloning" }
+                ]
+            },
+            {
+                day: 6,
+                title: "Array Methods - Higher-Order Functions",
+                totalHours: 4,
+                topics: [
+                    { name: "forEach & map", duration: "1.5 hours", description: "forEach usage, map transformations, differences" },
+                    { name: "filter & find", duration: "1 hour", description: "Filtering arrays, find, findIndex, conditions" },
+                    { name: "reduce, some, every", duration: "1 hour", description: "Aggregations, validation, complex examples" },
+                    { name: "sort Method", duration: "30 min", description: "Sorting numbers/strings, custom functions" }
+                ]
+            },
+            {
+                day: 7,
+                title: "Objects",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Object Basics", duration: "1 hour", description: "Literals, properties, methods, notation, add/delete" },
+                    { name: "Working with Objects", duration: "1.5 hours", description: "Object methods, nested objects, this, looping" },
+                    { name: "Arrays of Objects", duration: "1 hour", description: "Creating, filtering, mapping, sorting objects" }
+                ]
+            },
+            {
+                day: 8,
+                title: "Strings & Template Literals",
+                totalHours: 3,
+                topics: [
+                    { name: "String Methods", duration: "1.5 hours", description: "length, charAt, indexOf, substring, slice, trim, split, replace" },
+                    { name: "Template Literals", duration: "1 hour", description: "Backtick syntax, interpolation, multi-line strings" },
+                    { name: "String Practice", duration: "30 min", description: "Validator, slug generator, word counter" }
+                ]
+            },
+            {
+                day: 9,
+                title: "DOM Manipulation - Basics",
+                totalHours: 4,
+                topics: [
+                    { name: "Introduction to DOM", duration: "1 hour", description: "What is DOM, document object, HTML structure" },
+                    { name: "Selecting Elements", duration: "1 hour", description: "getElementById, querySelector, querySelectorAll" },
+                    { name: "Modifying Elements", duration: "1.5 hours", description: "innerHTML, textContent, attributes, styles, classList" },
+                    { name: "Practice", duration: "30 min", description: "Content changer, theme switcher, show/hide" }
+                ]
+            },
+            {
+                day: 10,
+                title: "DOM Events",
+                totalHours: 4,
+                topics: [
+                    { name: "Event Basics", duration: "1 hour", description: "addEventListener, event types, removeEventListener" },
+                    { name: "Common Events", duration: "1.5 hours", description: "Mouse, keyboard, form events, event object" },
+                    { name: "Advanced Events", duration: "1 hour", description: "preventDefault, delegation, bubbling" },
+                    { name: "Creating Elements", duration: "30 min", description: "createElement, appendChild, remove" }
+                ]
+            },
+            {
+                day: 11,
+                title: "Advanced Functions & Scope",
+                totalHours: 4,
+                topics: [
+                    { name: "Hoisting & Scope", duration: "1 hour", description: "Hoisting, global/function/block scope, scope chain" },
+                    { name: "Closures", duration: "1.5 hours", description: "Understanding closures, private variables, factories" },
+                    { name: "this Keyword", duration: "1 hour", description: "Understanding this, call, apply, bind" },
+                    { name: "Callbacks & IIFE", duration: "30 min", description: "Callback patterns, IIFE syntax" }
+                ]
+            },
+            {
+                day: 12,
+                title: "Asynchronous JavaScript - Part 1",
+                totalHours: 4,
+                topics: [
+                    { name: "Sync vs Async", duration: "45 min", description: "Understanding sync/async, event loop basics" },
+                    { name: "setTimeout & setInterval", duration: "1 hour", description: "Timing functions, clear methods, examples" },
+                    { name: "Callbacks", duration: "45 min", description: "Callback functions, callback hell, error-first" },
+                    { name: "Promises", duration: "1.5 hours", description: "Promise basics, states, then/catch, chaining, Promise.all" }
+                ]
+            },
+            {
+                day: 13,
+                title: "Asynchronous JavaScript - Part 2",
+                totalHours: 4,
+                topics: [
+                    { name: "Async/Await", duration: "1.5 hours", description: "async syntax, await keyword, try/catch, converting promises" },
+                    { name: "Fetch API", duration: "1.5 hours", description: "GET requests, JSON, response handling, error handling" },
+                    { name: "Working with APIs", duration: "1 hour", description: "REST APIs, documentation, integration, display data" }
+                ]
+            },
+            {
+                day: 14,
+                title: "ES6+ Features & Best Practices",
+                totalHours: 3.5,
+                topics: [
+                    { name: "Destructuring", duration: "1 hour", description: "Array/object destructuring, nested, function parameters" },
+                    { name: "Spread & Rest", duration: "1 hour", description: "Spread for arrays/objects, rest parameters, use cases" },
+                    { name: "Modern Features", duration: "1 hour", description: "Optional chaining, nullish coalescing, flat/flatMap" },
+                    { name: "Modules & Best Practices", duration: "30 min", description: "import/export, organization, conventions" }
+                ]
+            },
+            {
+                day: 15,
+                title: "Final Project & Review",
+                totalHours: 5,
+                topics: [
+                    { name: "Concept Review", duration: "1 hour", description: "Quick review, debugging, common errors, best practices" },
+                    { name: "Project Planning", duration: "30 min", description: "Choose project, plan features, design UI" },
+                    { name: "Project Development", duration: "3 hours", description: "Build chosen project, apply concepts, clean code" },
+                    { name: "Testing & Documentation", duration: "30 min", description: "Test features, fix bugs, write documentation" }
+                ]
+            }
+        ];
+
+        function initializeRoadmap() {
+            const content = document.getElementById('roadmapContent');
+            const savedProgress = JSON.parse(localStorage.getItem('jsRoadmapProgress') || '{}');
+
+            roadmapData.forEach(day => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card';
+                dayCard.innerHTML = `
+                    <div class="day-header" onclick="toggleDay(${day.day})">
+                        <div>
+                            <div class="day-title">Day ${day.day}: ${day.title}</div>
+                            <div class="day-time">Total: ${day.totalHours} hours</div>
+                        </div>
+                        <button class="toggle-btn" id="toggle-${day.day}">Expand</button>
+                    </div>
+                    <div class="day-content" id="content-${day.day}">
+                        ${day.topics.map((topic, index) => `
+                            <div class="topic">
+                                <div class="topic-header">
+                                    <div class="checkbox-container" onclick="toggleTopic(${day.day}, ${index})">
+                                        <div class="checkbox ${savedProgress[`${day.day}-${index}`] ? 'checked' : ''}" 
+                                             id="checkbox-${day.day}-${index}"></div>
+                                    </div>
+                                    <div class="topic-title">${topic.name}</div>
+                                    <div class="topic-duration">${topic.duration}</div>
+                                </div>
+                                <div class="topic-description">${topic.description}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                content.appendChild(dayCard);
+            });
+
+            updateStats();
+        }
+
+        function toggleDay(dayNum) {
+            const content = document.getElementById(`content-${dayNum}`);
+            const toggle = document.getElementById(`toggle-${dayNum}`);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                toggle.textContent = 'Expand';
+            } else {
+                content.classList.add('active');
+                toggle.textContent = 'Collapse';
+            }
+        }
+
+        function toggleTopic(day, topicIndex) {
+            const checkbox = document.getElementById(`checkbox-${day}-${topicIndex}`);
+            const key = `${day}-${topicIndex}`;
+            const savedProgress = JSON.parse(localStorage.getItem('jsRoadmapProgress') || '{}');
+            
+            if (checkbox.classList.contains('checked')) {
+                checkbox.classList.remove('checked');
+                delete savedProgress[key];
+            } else {
+                checkbox.classList.add('checked');
+                savedProgress[key] = true;
+            }
+            
+            localStorage.setItem('jsRoadmapProgress', JSON.stringify(savedProgress));
+            updateStats();
+        }
+
+        function updateStats() {
+            const savedProgress = JSON.parse(localStorage.getItem('jsRoadmapProgress') || '{}');
+            const completedCount = Object.keys(savedProgress).length;
+            const totalTopics = roadmapData.reduce((sum, day) => sum + day.topics.length, 0);
+            
+            // Calculate completed hours
+            let completedHours = 0;
+            Object.keys(savedProgress).forEach(key => {
+                const [day, topicIndex] = key.split('-').map(Number);
+                const dayData = roadmapData.find(d => d.day === day);
+                if (dayData && dayData.topics[topicIndex]) {
+                    const duration = dayData.topics[topicIndex].duration;
+                    const hours = parseDuration(duration);
+                    completedHours += hours;
+                }
+            });
+
+            // Calculate completed days
+            let completedDays = 0;
+            roadmapData.forEach(day => {
+                const allTopicsCompleted = day.topics.every((_, index) => 
+                    savedProgress[`${day.day}-${index}`]
+                );
+                if (allTopicsCompleted) completedDays++;
+            });
+
+            const percentage = Math.round((completedCount / totalTopics) * 100);
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+            document.getElementById('completedTopics').textContent = `${completedCount}/${totalTopics}`;
+            document.getElementById('totalHours').textContent = completedHours.toFixed(1);
+            document.getElementById('completedDays').textContent = `${completedDays}/15`;
+        }
+
+        function parseDuration(duration) {
+            const hourMatch = duration.match(/(\d+\.?\d*)\s*hour/);
+            const minMatch = duration.match(/(\d+)\s*min/);
+            
+            let hours = hourMatch ? parseFloat(hourMatch[1]) : 0;
+            let minutes = minMatch ? parseInt(minMatch[1]) : 0;
+            
+            return hours + (minutes / 60);
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.removeItem('jsRoadmapProgress');
+                location.reload();
+            }
+        }
+
+        // Initialize on load
+        initializeRoadmap();
+    </script>
+</body>
+</html>
